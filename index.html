@@ -180,6 +180,19 @@ ul.md li b { color: var(--ink); font-weight: 500; }
 .diff .pass > span:first-child { color: var(--green); }
 .diff code { color: var(--amber); font-family: var(--mono); }
 
+/* products */
+.prods { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 12px; }
+@media (max-width: 420px) { .prods { grid-template-columns: 1fr; } }
+.prod { border: 1px solid var(--line); border-radius: 8px; background: var(--bar); padding: 12px 14px; transition: border-color .25s, transform .25s, box-shadow .25s; }
+.prod:hover { border-color: color-mix(in srgb, var(--cyan) 50%, var(--line)); transform: translateY(-2px); box-shadow: 0 12px 30px -18px rgba(34,211,238,.4); }
+.prod .pp { color: var(--dim); font-size: .75rem; }
+.prod h3 { font-size: .9375rem; color: var(--cyan); margin: 4px 0 6px; }
+.prod p { color: var(--muted); font-size: .8125rem; line-height: 1.6; }
+.prod .tg { margin-top: 8px; font-size: .75rem; color: var(--amber); }
+.more { color: var(--muted); font-size: .8125rem; margin-top: 14px; }
+.more b { color: var(--ink); font-weight: 500; }
+.motion .sec.done .prods.settled > .prod:hover { transform: translateY(-2px); }
+
 /* tree */
 ul.tree { list-style: none; margin: 0; padding: 0; }
 ul.tree li { display: grid; grid-template-columns: 3.2em 11rem minmax(0, 1fr); gap: 0 8px; padding: 3px 0; border-radius: 4px; transition: background-color .2s; }
@@ -260,6 +273,7 @@ ul.tree .c { color: var(--muted); }
       <a href="#top">whoami</a>
       <a href="#experience">experience</a>
       <a href="#highlights">highlights</a>
+      <a href="#products">products</a>
       <a href="#work">work</a>
       <a href="#skills">skills</a>
       <a href="#contact">contact</a>
@@ -274,7 +288,7 @@ ul.tree .c { color: var(--muted); }
         <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" id="c-whoami" data-type>whoami</span></p>
         <h1 class="name step" id="h-name">Prasanna S M</h1>
         <p class="role"><span class="gt" aria-hidden="true">&gt; </span><span id="h-role" data-type>Backend engineer for the agentic AI era.</span></p>
-        <p class="bio step" id="h-bio"><b>Computer Scientist I at Nuvai AI Solutions.</b> I build the data layer AI agents run on: long-term agent memory, RAG retrieval, vector search, and the database engine underneath. I fix the hard bugs, ship the APIs, and write the tests that prove it works.</p>
+        <p class="bio step" id="h-bio"><b>Computer Scientist I at Nuvai AI Solutions.</b> I work across a dozen products: AI databases, agent memory, AI-agent tooling, high-performance math and backend services. I fix the hard bugs, ship the APIs, and write the tests that prove it works.</p>
         <div class="actions step" id="h-actions">
           <a class="btn primary" href="#contact"><span class="k">$</span> ./get-in-touch</a>
           <a class="btn" href="https://drive.google.com/file/d/1KlG3q7KXmbC9uxpF56Rs7edjCL5AZbVn/view?usp=sharing" target="_blank" rel="noopener">resume.pdf <span class="k">↓</span></a>
@@ -304,6 +318,7 @@ ul.tree .c { color: var(--muted); }
               <dt>company</dt><dd>Nuvai AI Solutions</dd>
               <dt>since</dt><dd>Dec 2025</dd>
               <dt>focus</dt><dd>Agentic AI · Agent memory · RAG</dd>
+              <dt>products</dt><dd>12+ across AI, data &amp; backend</dd>
               <dt>stack</dt><dd>Rust · Tokio · gRPC · Redis</dd>
               <dt>degree</dt><dd>B.E. CSE, 2026</dd>
               <dt>cgpa</dt><dd>8.6 / 10</dd>
@@ -323,6 +338,7 @@ ul.tree .c { color: var(--muted); }
         <div class="job"><h3>Computer Scientist I</h3><span class="when">Dec 2025 → present</span></div>
         <p class="org"><b>Nuvai AI Solutions</b> · Bengaluru, Karnataka</p>
         <ul class="md stagger">
+          <li>Engineer across <b>12+ products</b>: two AI databases, a learning platform, AI-agent tooling, a SIMD math library, billing and admin backends.</li>
           <li>Core engineer on a <b>Rust database for AI workloads</b>: graph, vector and key-value data under ACID transactions.</li>
           <li>Built <b>long-term memory for AI agents</b>: facts that survive restarts, expire on time, get stronger with use, and turn repeated episodes into lasting knowledge.</li>
           <li>Hardened <b>RAG retrieval</b>: race-free chunk storage, complete context around search hits, and evaluation on public benchmarks (FRAMES, RAGBench).</li>
@@ -395,6 +411,71 @@ ul.tree .c { color: var(--muted); }
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="sec" id="products" aria-labelledby="prod-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>ls ~/products/</span></p>
+      <div class="out">
+        <h2 class="h" id="prod-h">Products I work on</h2>
+        <p class="lead">At Nuvai I work across many products. The names are private, so here is what each one is and what I did.</p>
+        <div class="prods stagger">
+          <article class="prod">
+            <div class="pp">~/products/knowledge-graph-db</div>
+            <h3>AI-native knowledge-graph database</h3>
+            <p>Built the agent-memory layer: episodes consolidate into lasting facts, goal scheduling with cycle detection, execution traces, top-k vector memory. Fixed silent data loss between the RDF layer and storage, and a lock that deadlocked itself.</p>
+            <div class="tg">Rust · Tokio · RDF · vector search</div>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/hybrid-db-engine</div>
+            <h3>Hybrid database engine for AI workloads</h3>
+            <p>Storage and query correctness (empty index, lossy codec, leaked MVCC rows, incomplete graph paths), durable agent facts, race-free RAG chunk store, one shared API contract for REST and gRPC.</p>
+            <div class="tg">Rust · B-tree · WAL · MVCC · gRPC</div>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/learning-platform</div>
+            <h3>Learning platform for a graph database</h3>
+            <p>Like Duolingo for a database: YAML lessons with prerequisite checks, pluggable graders, a sandboxed live-query runner, crash-safe sessions, and a CLI/REPL. 7 tracks, 120+ tests.</p>
+            <div class="tg">Rust · clap · axum · serde</div>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/simd-math</div>
+            <h3>Cross-CPU SIMD math library</h3>
+            <p>One API over AVX-512, AVX2, SSE4.1, NEON, SVE2 and WebAssembly. 19 math functions within 2 ULP, compile-time fast/accurate precision, precise and complex numbers, auto-diff, vectorized sort.</p>
+            <div class="tg">Rust · intrinsics · const generics · Criterion</div>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/agent-tool-server</div>
+            <h3>Tool server for AI agents (MCP)</h3>
+            <p>Made the server follow JSON-RPC 2.0 correctly, exposed every tool, and added optional auth, rate limits and a safety filter for shell commands agents can run.</p>
+            <div class="tg">MCP · JSON-RPC 2.0 · security</div>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/agent-sandbox</div>
+            <h3>Sandboxed code execution for agents</h3>
+            <p>Isolation with seccomp and AppArmor, cgroup-v2 pause and resume, a priority job queue and per-tenant budgets. Tuned resource limits so heavy workloads pass in most supported languages.</p>
+            <div class="tg">Linux · seccomp · AppArmor · cgroups</div>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/billing-platform</div>
+            <h3>Billing and credits backend</h3>
+            <p>Access stops the moment credits run out (Redis event, once per user per day, never fails a request). A safe pricing migration with rollback and safety tests. Benchmarked metering cost.</p>
+            <div class="tg">Rust · Axum · Redis · PostgreSQL</div>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/admin-console</div>
+            <h3>Admin and monitoring console</h3>
+            <p>Turned unused protobuf contracts into running gRPC services next to the HTTP server, with token auth, graceful shutdown and correct status codes. Analytics on PostgreSQL.</p>
+            <div class="tg">Rust · tonic · gRPC · PostgreSQL</div>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/llm-sdk</div>
+            <h3>Unified LLM client SDK</h3>
+            <p>A deterministic mock LLM provider: response queues, call recording, seeded randomness and multi-turn chats, so tests give the same result every time with no network.</p>
+            <div class="tg">Rust · testing · LLM APIs</div>
+          </article>
+        </div>
+        <p class="more">+ also: <b>a Rust wrapper for an open-source antivirus engine</b> (zero-copy and in-memory scans), <b>shell integrations</b> for a command-fixing CLI, <b>graph layouts</b> (hypergraph, treemap, sunburst), and product roadmaps planned as epics.</p>
       </div>
     </section>
 
@@ -593,7 +674,7 @@ ul.tree .c { color: var(--muted); }
   /* Active tab + vim status line */
   var tabs = {};
   $$('.tabs a').forEach(function (a) { tabs[a.getAttribute('href').slice(1)] = a; });
-  var files = { top: 'whoami.md', experience: 'experience.md', highlights: 'highlights/', work: 'work/', project: 'projects/prok.md', skills: 'skills.toml', education: 'education.json', contact: 'contact.sh', shell: 'try-me' };
+  var files = { top: 'whoami.md', experience: 'experience.md', highlights: 'highlights/', products: 'products/', work: 'work/', project: 'projects/prok.md', skills: 'skills.toml', education: 'education.json', contact: 'contact.sh', shell: 'try-me' };
   function setCurrent(id) {
     $$('.tabs a.active').forEach(function (a) { a.classList.remove('active'); });
     var tabId = id === 'project' ? 'work' : id === 'education' ? 'skills' : id;
@@ -644,6 +725,7 @@ ul.tree .c { color: var(--muted); }
       '  about        a short intro',
       '  experience   jump to my experience',
       '  highlights   bugs and features I\'m proud of',
+      '  products     the products I work on',
       '  skills       what I work with',
       '  contact      how to reach me',
       '  email        copy my email',
@@ -655,6 +737,7 @@ ul.tree .c { color: var(--muted); }
     whoami: function () { return ['Prasanna S M', 'backend engineer for the agentic AI era · Bengaluru, India']; },
     about: function () { return ['I build the data layer AI agents run on:', 'long-term agent memory, RAG retrieval, vector search,', 'and the database engine underneath.', 'Computer Scientist I at Nuvai AI Solutions.']; },
     experience: function () { go('experience'); return ['Computer Scientist I @ Nuvai AI Solutions (Dec 2025 → present)', '↑ scrolled to experience']; },
+    products: function () { go('products'); return ['knowledge-graph-db  hybrid-db-engine  learning-platform  simd-math', 'agent-tool-server  agent-sandbox  billing-platform  admin-console  llm-sdk', '↑ scrolled to products']; },
     highlights: function () { go('highlights'); return ['agent memory, agent tools, RAG races, silent bugs, SIMD, billing …', '↑ scrolled to highlights']; },
     skills: function () { return ['languages    Rust, Python, TypeScript, SQL', 'agentic_ai   agent memory, MCP tool servers, sandboxing, RAG', 'databases    B-trees, WAL, MVCC, PostgreSQL, Redis', 'performance  SIMD (AVX-512, NEON, WASM), benchmarking', 'backend      Tokio, Axum, gRPC, REST']; },
     contact: function () { go('contact'); return ['email     ' + EMAIL, 'linkedin  in/prasanna2005', 'github    Prasanna37github']; },
@@ -663,7 +746,7 @@ ul.tree .c { color: var(--muted); }
     github: function () { return open('github'); },
     linkedin: function () { return open('linkedin'); },
     leetcode: function () { return open('leetcode'); },
-    ls: function () { return ['experience.md  highlights/  work/  projects/  skills.toml  education.json  contact.sh  resume.pdf']; },
+    ls: function () { return ['experience.md  highlights/  products/  work/  projects/  skills.toml  education.json  contact.sh  resume.pdf']; },
     pwd: function () { return ['/home/prasanna/portfolio']; },
     date: function () { return [new Date().toString()]; },
     exit: function () { return ['nice try. this shell stays open. type help.']; },
