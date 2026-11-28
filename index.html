@@ -157,6 +157,23 @@ ul.md li { position: relative; padding-left: 20px; color: var(--muted); }
 ul.md li::before { content: "-"; position: absolute; left: 2px; color: var(--green); font-weight: 700; }
 ul.md li b { color: var(--ink); font-weight: 500; }
 
+/* best work cards: problem / fix / result */
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .files { grid-template-columns: 1fr; } }
+.file { border: 1px solid var(--line); border-radius: 8px; background: var(--bar); overflow: hidden; transition: border-color .25s, transform .25s, box-shadow .25s; }
+.file:hover { border-color: color-mix(in srgb, var(--green) 50%, var(--line)); transform: translateY(-2px); box-shadow: 0 12px 30px -18px rgba(74,222,128,.45); }
+.fhead { padding: 10px 14px 0; }
+.area { font-size: .6875rem; text-transform: uppercase; letter-spacing: .12em; color: var(--green); }
+.file h3 { font-size: 1rem; font-weight: 700; color: var(--ink); padding: 4px 14px 10px; }
+.diff { padding: 0 14px 14px; font-size: .8125rem; line-height: 1.6; display: grid; gap: 8px; }
+.diff p { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 8px; color: var(--muted); }
+.diff p > span:first-child { color: var(--dim); font-size: .75rem; line-height: 1.95; }
+.diff .add > span:first-child { color: var(--cyan); }
+.diff .pass { color: var(--ink); }
+.diff .pass > span:first-child { color: var(--green); }
+.diff code { color: var(--amber); font-family: var(--mono); }
+.motion .sec.done .files.settled > .file:hover { transform: translateY(-2px); }
+
 /* products */
 .prods { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 12px; }
 @media (max-width: 420px) { .prods { grid-template-columns: 1fr; } }
@@ -253,6 +270,7 @@ ul.tree .c { color: var(--muted); }
     <nav class="tabs" aria-label="Sections">
       <a href="#top">whoami</a>
       <a href="#experience">experience</a>
+      <a href="#best">best-work</a>
       <a href="#products">products</a>
       <a href="#work">work</a>
       <a href="#skills">skills</a>
@@ -327,6 +345,70 @@ ul.tree .c { color: var(--muted); }
           <li>Shipped <b>backend and agent tooling</b>: gRPC services, credit enforcement over Redis, and protocol and safety fixes for an AI-agent tool server (MCP).</li>
           <li>Every fix ships with a test that <b>fails before and passes after</b>: regression, property-based, concurrent or end-to-end.</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="best" aria-labelledby="best-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>cat best-work.md</span></p>
+      <div class="out">
+        <h2 class="h" id="best-h">Best work</h2>
+        <p class="lead">The hardest problems I solved, and how.</p>
+        <div class="files stagger">
+          <article class="file">
+            <div class="fhead"><span class="area">agent memory</span></div>
+            <h3>Memory that survives a restart</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>AI agents forgot everything when the process restarted.</span></p>
+              <p class="add"><span>fix</span><span>Save facts to the B-tree engine: snapshot under the lock, release it, then write one atomic batch, so agents are never blocked.</span></p>
+              <p class="pass"><span>result</span><span>8 threads writing while a flush runs</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">agent tools</span></div>
+            <h3>A safer tool server for AI agents</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>An MCP server (how AI agents call tools) needed standard protocol errors and clear limits on what agents can run.</span></p>
+              <p class="add"><span>fix</span><span>Correct JSON-RPC 2.0 errors, every tool exposed, optional auth, rate limits, and a safety filter for shell commands.</span></p>
+              <p class="pass"><span>result</span><span>full manual protocol test pass</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">rag storage</span></div>
+            <h3>No more orphan rows in RAG storage</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>A read and a later write ran in separate steps, so two writers racing could leave rows nothing points to.</span></p>
+              <p class="add"><span>fix</span><span>A new “lock the key, then read it” call. Batches lock keys in sorted order (no deadlocks) and retry with backoff.</span></p>
+              <p class="pass"><span>result</span><span>0 failures across 15 repeated runs</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">storage engine</span></div>
+            <h3>An index that rebuilt empty, with no error</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>Keys were stored in two widths (8 and 16 bytes); the rebuild read only one and skipped the rest silently.</span></p>
+              <p class="add"><span>fix</span><span>Decode by real key length and count skipped rows. The root-cause hunt found a second hidden no-op too.</span></p>
+              <p class="pass"><span>result</span><span>round-trip test on the default setup</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">performance</span></div>
+            <h3>One fast math API for every CPU</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>Intel, ARM and WebAssembly each have different vector instructions, and even disagree on argument order.</span></p>
+              <p class="add"><span>fix</span><span>One select/mask API over 6 instruction sets, plus 19 math functions in f32 and f64.</span></p>
+              <p class="pass"><span>result</span><span>within 2 ULP of the standard library · no slowdowns above 2%</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">backend</span></div>
+            <h3>Access stops when credits run out</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>The login service had to learn right away when a customer used up their credits.</span></p>
+              <p class="add"><span>fix</span><span>Publish one Redis event, at most once per user per day (SET NX EX). If Redis is down, log it and never fail the request.</span></p>
+              <p class="pass"><span>result</span><span>integration tests against real Redis</span></p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -620,7 +702,7 @@ ul.tree .c { color: var(--muted); }
   /* Active tab + vim status line */
   var tabs = {};
   $$('.tabs a').forEach(function (a) { tabs[a.getAttribute('href').slice(1)] = a; });
-  var files = { top: 'whoami.md', experience: 'experience.md', products: 'products/', summary: 'summary.md', work: 'work/', project: 'projects/prok.md', skills: 'skills.toml', education: 'education.json', contact: 'contact.sh', shell: 'try-me' };
+  var files = { top: 'whoami.md', experience: 'experience.md', best: 'best-work.md', products: 'products/', summary: 'summary.md', work: 'work/', project: 'projects/prok.md', skills: 'skills.toml', education: 'education.json', contact: 'contact.sh', shell: 'try-me' };
   function setCurrent(id) {
     $$('.tabs a.active').forEach(function (a) { a.classList.remove('active'); });
     var tabId = id === 'project' ? 'work' : id === 'education' ? 'skills' : id;
@@ -670,6 +752,7 @@ ul.tree .c { color: var(--muted); }
       '  whoami       who I am',
       '  about        a short intro',
       '  experience   jump to my experience',
+      '  best         the hardest problems I solved',
       '  products     the products I work on',
       '  summary      everything in one line',
       '  skills       what I work with',
@@ -683,6 +766,7 @@ ul.tree .c { color: var(--muted); }
     whoami: function () { return ['Prasanna S M', 'backend engineer for the agentic AI era · Bengaluru, India']; },
     about: function () { return ['I build the data layer AI agents run on:', 'long-term agent memory, RAG retrieval, vector search,', 'and the database engine underneath.', 'Computer Scientist I at Nuvai AI Solutions.']; },
     experience: function () { go('experience'); return ['Computer Scientist I @ Nuvai AI Solutions (Dec 2025 → present)', '↑ scrolled to experience']; },
+    best: function () { go('best'); return ['agent memory, agent tools, RAG races, a silent empty index, SIMD, billing', '↑ scrolled to best work']; },
     summary: function () { go('summary'); return ['I build the backend AI agents depend on: memory, retrieval, tools,', 'sandboxes and the database underneath, and I make it correct.']; },
     products: function () { go('products'); return ['knowledge-graph-db  hybrid-db-engine  learning-platform  simd-math', 'agent-tool-server  agent-sandbox  billing-platform  admin-console  llm-sdk', '↑ scrolled to products']; },
     skills: function () { go('skills'); return ['languages    Rust, Python, TypeScript, SQL, Bash', 'agentic_ai   agent memory, multi-agent, MCP, sandboxing', 'databases    B-trees, WAL, MVCC, ARIES, PostgreSQL, Redis', 'performance  SIMD (AVX-512, NEON, WASM), Criterion', 'security     seccomp, AppArmor, cgroups, DoS limits', '↓ full list in skills.toml']; },
@@ -692,7 +776,7 @@ ul.tree .c { color: var(--muted); }
     github: function () { return open('github'); },
     linkedin: function () { return open('linkedin'); },
     leetcode: function () { return open('leetcode'); },
-    ls: function () { return ['experience.md  products/  work/  projects/  skills.toml  education.json  contact.sh  resume.pdf']; },
+    ls: function () { return ['experience.md  best-work.md  products/  work/  projects/  skills.toml  education.json  contact.sh  resume.pdf']; },
     pwd: function () { return ['/home/prasanna/portfolio']; },
     date: function () { return [new Date().toString()]; },
     exit: function () { return ['nice try. this shell stays open. type help.']; },
