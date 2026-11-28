@@ -1,2 +1,13 @@
 # Auto-added by Nuvai session-start-governance-check
 .DS_Store
+.nuvai/active-context.yaml
+.nuvai/active-prompts/
+.nuvai/debug/
+.nuvai/bug-rc/
+.nuvai/agent-progress/
+.nuvai/issues.jsonl
+.nuvai/discussions.jsonl
+.nuvai/local/
+.nuvai/reviews/
+.nuvai/reports
+.nuvai/audits
