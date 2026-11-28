@@ -568,7 +568,7 @@ ul.tree .c { color: var(--muted); }
         <h2 class="h" id="skills-h">Skills</h2>
         <span class="sect" aria-hidden="true">[skills]</span>
         <dl class="code">
-          <dt>languages</dt><dd><span class="p">[</span><span class="s">Rust, Python, TypeScript, SQL, Bash/Zsh, Java, C</span><span class="p">]</span></dd>
+          <dt>languages</dt><dd><span class="p">[</span><span class="s">C, Java, Python, Rust, TypeScript, SQL, Bash/Zsh</span><span class="p">]</span></dd>
           <dt>rust</dt><dd><span class="p">[</span><span class="s">Tokio, traits &amp; generics, const generics, feature flags, workspaces, unsafe isolation, FFI (bindgen), serde, rkyv, thiserror</span><span class="p">]</span></dd>
           <dt>agentic_ai</dt><dd><span class="p">[</span><span class="s">agent memory, multi-agent systems, MCP / JSON-RPC tool servers, sandboxed execution, mock LLM providers</span><span class="p">]</span></dd>
           <dt>rag</dt><dd><span class="p">[</span><span class="s">RAG pipelines, vector &amp; hybrid search, recall@k, MRR, nDCG, LLM-as-judge evaluation</span><span class="p">]</span></dd>
@@ -801,7 +801,7 @@ ul.tree .c { color: var(--muted); }
     summary: function () { go('summary'); return ['I build the backend AI agents depend on: memory, retrieval, tools,', 'sandboxes and the database underneath, and I make it correct.']; },
     projects: function () { go('project'); return ['tailscale-file-transfer  drag and drop files between remote machines (open source)', 'prok                     LinkedIn-style networking platform', '↑ scrolled to projects']; },
     products: function () { go('products'); return ['knowledge-graph-db  hybrid-db-engine  learning-platform  simd-math', 'agent-tool-server  agent-sandbox  billing-platform  admin-console  llm-sdk', '↑ scrolled to products']; },
-    skills: function () { go('skills'); return ['languages    Rust, Python, TypeScript, SQL, Bash', 'agentic_ai   agent memory, multi-agent, MCP, sandboxing', 'databases    B-trees, WAL, MVCC, ARIES, PostgreSQL, Redis', 'performance  SIMD (AVX-512, NEON, WASM), Criterion', 'security     seccomp, AppArmor, cgroups, DoS limits', '↓ full list in skills.toml']; },
+    skills: function () { go('skills'); return ['languages    C, Java, Python, Rust, TypeScript, SQL, Bash', 'agentic_ai   agent memory, multi-agent, MCP, sandboxing', 'databases    B-trees, WAL, MVCC, ARIES, PostgreSQL, Redis', 'performance  SIMD (AVX-512, NEON, WASM), Criterion', 'security     seccomp, AppArmor, cgroups, DoS limits', '↓ full list in skills.toml']; },
     contact: function () { go('contact'); return ['email     ' + EMAIL, 'linkedin  in/prasanna2005', 'github    Prasanna37github']; },
     email: function () { copyText(EMAIL, function () { print(['copied ✓ ' + EMAIL], 'hi'); }, function () { print([EMAIL]); }); return null; },
     resume: function () { return open('resume'); },
