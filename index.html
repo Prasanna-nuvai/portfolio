@@ -157,29 +157,6 @@ ul.md li { position: relative; padding-left: 20px; color: var(--muted); }
 ul.md li::before { content: "-"; position: absolute; left: 2px; color: var(--green); font-weight: 700; }
 ul.md li b { color: var(--ink); font-weight: 500; }
 
-/* highlights as diffs */
-.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 760px) { .files { grid-template-columns: 1fr; } }
-.file { position: relative; border: 1px solid var(--line); border-radius: 8px; background: var(--bar); overflow: hidden; transition: border-color .25s, transform .25s, box-shadow .25s; }
-.file:hover { border-color: color-mix(in srgb, var(--green) 50%, var(--line)); transform: translateY(-2px); box-shadow: 0 12px 30px -18px rgba(74,222,128,.45); }
-.fhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
-.fhead .fname { min-width: 0; overflow-wrap: anywhere; }
-.fhead .fname::before { content: "▸ "; color: var(--dim); }
-.chip { flex: none; font-size: .6875rem; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
-.chip.merged { color: var(--green); }
-.chip.review { color: var(--amber); }
-.file h3 { font-size: .9375rem; font-weight: 700; color: var(--ink); padding: 12px 12px 8px; }
-.diff { padding: 0 0 10px; font-size: .8125rem; line-height: 1.6; }
-.diff p { display: grid; grid-template-columns: 22px minmax(0, 1fr); padding: 4px 12px 4px 0; }
-.diff p > span:first-child { text-align: center; font-weight: 700; }
-.diff .del { background: rgba(248,113,113,.07); color: #f3b4b4; }
-.diff .del > span:first-child { color: var(--red); }
-.diff .add { background: rgba(74,222,128,.07); color: #bdeccd; }
-.diff .add > span:first-child { color: var(--green); }
-.diff .pass { color: var(--ink); }
-.diff .pass > span:first-child { color: var(--green); }
-.diff code { color: var(--amber); font-family: var(--mono); }
-
 /* products */
 .prods { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 12px; }
 @media (max-width: 420px) { .prods { grid-template-columns: 1fr; } }
@@ -189,6 +166,11 @@ ul.md li b { color: var(--ink); font-weight: 500; }
 .prod h3 { font-size: .9375rem; color: var(--cyan); margin: 4px 0 6px; }
 .prod p { color: var(--muted); font-size: .8125rem; line-height: 1.6; }
 .prod .tg { margin-top: 8px; font-size: .75rem; color: var(--amber); }
+.prod .res { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: .8125rem; line-height: 1.6; color: var(--ink); }
+.prod .res::before { content: "→ "; color: var(--green); font-weight: 700; }
+.prod .res i { font-style: normal; color: var(--green); }
+.sumline { font-size: clamp(1rem, 2vw, 1.1875rem); color: var(--ink); border-left: 3px solid var(--green); padding: 4px 0 4px 16px; max-width: 52rem; margin-bottom: 18px; }
+.sumline b { color: var(--green); font-weight: 700; }
 .more { color: var(--muted); font-size: .8125rem; margin-top: 14px; }
 .more b { color: var(--ink); font-weight: 500; }
 .motion .sec.done .prods.settled > .prod:hover { transform: translateY(-2px); }
@@ -204,7 +186,7 @@ ul.tree .c { color: var(--muted); }
 
 /* toml */
 .code { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; }
-.code dt { color: var(--cyan); }
+.code dt { color: var(--cyan); white-space: nowrap; }
 .code dt::after { content: " ="; color: var(--dim); }
 .code dd { margin: 0; color: var(--muted); }
 .code dd .s { color: var(--amber); }
@@ -259,7 +241,6 @@ ul.tree .c { color: var(--muted); }
 .motion .stagger > * { opacity: 0; transform: translateY(10px); transition: opacity .5s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 60ms + 120ms); }
 .motion .sec.done .stagger > * { opacity: 1; transform: none; }
 .motion .stagger.settled > * { transition: border-color .25s, transform .25s, box-shadow .25s, background-color .2s; transition-delay: 0s; }
-.motion .sec.done .files.settled > .file:hover { transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -272,7 +253,6 @@ ul.tree .c { color: var(--muted); }
     <nav class="tabs" aria-label="Sections">
       <a href="#top">whoami</a>
       <a href="#experience">experience</a>
-      <a href="#highlights">highlights</a>
       <a href="#products">products</a>
       <a href="#work">work</a>
       <a href="#skills">skills</a>
@@ -350,70 +330,6 @@ ul.tree .c { color: var(--muted); }
       </div>
     </section>
 
-    <section class="sec" id="highlights" aria-labelledby="hl-h">
-      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>git diff highlights/</span></p>
-      <div class="out">
-        <h2 class="h" id="hl-h">Highlights</h2>
-        <p class="lead">Bugs and features I'm proud of. Each one: <span style="color:var(--red)">- the problem</span>, <span style="color:var(--green)">+ the fix</span>, and <span style="color:var(--ink)">✓ the tests that prove it</span>.</p>
-        <div class="files stagger">
-          <article class="file">
-            <div class="fhead"><span class="fname">memory/durable-facts.feat</span><span class="chip merged">merged</span></div>
-            <h3>Memory that survives a restart</h3>
-            <div class="diff">
-              <p class="del"><span>-</span><span>AI agents forgot everything when the process restarted.</span></p>
-              <p class="add"><span>+</span><span>Save facts to the B-tree engine: snapshot under the lock, release it, then write one atomic batch, so agents are never blocked.</span></p>
-              <p class="pass"><span>✓</span><span>8 threads writing while a flush runs</span></p>
-            </div>
-          </article>
-          <article class="file">
-            <div class="fhead"><span class="fname">agents/tool-server.fix</span><span class="chip merged">merged</span></div>
-            <h3>A safer tool server for AI agents</h3>
-            <div class="diff">
-              <p class="del"><span>-</span><span>An MCP server (how AI agents call tools) needed standard protocol errors and clear limits on what agents can run.</span></p>
-              <p class="add"><span>+</span><span>Correct JSON-RPC 2.0 errors, every tool exposed, optional auth, rate limits, and a safety filter for shell commands.</span></p>
-              <p class="pass"><span>✓</span><span>full manual protocol test pass</span></p>
-            </div>
-          </article>
-          <article class="file">
-            <div class="fhead"><span class="fname">rag/orphan-rows.fix</span><span class="chip review">in review</span></div>
-            <h3>No more orphan rows in RAG storage</h3>
-            <div class="diff">
-              <p class="del"><span>-</span><span>A read and a later write ran in separate steps, so two writers racing could leave rows nothing points to.</span></p>
-              <p class="add"><span>+</span><span>A new “lock the key, then read it” call. Batches lock keys in sorted order (no deadlocks) and retry with backoff.</span></p>
-              <p class="pass"><span>✓</span><span>0 failures across 15 repeated runs</span></p>
-            </div>
-          </article>
-          <article class="file">
-            <div class="fhead"><span class="fname">graph/empty-index.fix</span><span class="chip merged">merged</span></div>
-            <h3>An index that rebuilt empty, with no error</h3>
-            <div class="diff">
-              <p class="del"><span>-</span><span>Keys were stored in two widths (8 and 16 bytes); the rebuild read only one and skipped the rest silently.</span></p>
-              <p class="add"><span>+</span><span>Decode by real key length and count skipped rows. The root-cause hunt found a second hidden no-op too.</span></p>
-              <p class="pass"><span>✓</span><span>round-trip test on the default setup</span></p>
-            </div>
-          </article>
-          <article class="file">
-            <div class="fhead"><span class="fname">simd/one-api.feat</span><span class="chip merged">merged</span></div>
-            <h3>One fast math API for every CPU</h3>
-            <div class="diff">
-              <p class="del"><span>-</span><span>Intel, ARM and WebAssembly each have different vector instructions, and even disagree on argument order.</span></p>
-              <p class="add"><span>+</span><span>One select/mask API over 6 instruction sets, plus 19 math functions in f32 and f64.</span></p>
-              <p class="pass"><span>✓</span><span>within 2 ULP of the standard library · no slowdowns above 2%</span></p>
-            </div>
-          </article>
-          <article class="file">
-            <div class="fhead"><span class="fname">billing/credits.feat</span><span class="chip merged">merged</span></div>
-            <h3>Access stops when credits run out</h3>
-            <div class="diff">
-              <p class="del"><span>-</span><span>The login service had to learn right away when a customer used up their credits.</span></p>
-              <p class="add"><span>+</span><span>Publish one Redis event, at most once per user per day (SET NX EX). If Redis is down, log it and never fail the request.</span></p>
-              <p class="pass"><span>✓</span><span>integration tests against real Redis</span></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="sec" id="products" aria-labelledby="prod-h">
       <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>ls ~/products/</span></p>
       <div class="out">
@@ -425,57 +341,80 @@ ul.tree .c { color: var(--muted); }
             <h3>AI-native knowledge-graph database</h3>
             <p>Built the agent-memory layer: episodes consolidate into lasting facts, goal scheduling with cycle detection, execution traces, top-k vector memory. Fixed silent data loss between the RDF layer and storage, and a lock that deadlocked itself.</p>
             <div class="tg">Rust · Tokio · RDF · vector search</div>
+            <p class="res">Agents now keep and refine what they learn across sessions. <i>Learned:</i> memory is a pipeline (capture, consolidate, forget), not a table.</p>
           </article>
           <article class="prod">
             <div class="pp">~/products/hybrid-db-engine</div>
             <h3>Hybrid database engine for AI workloads</h3>
             <p>Storage and query correctness (empty index, lossy codec, leaked MVCC rows, incomplete graph paths), durable agent facts, race-free RAG chunk store, one shared API contract for REST and gRPC.</p>
             <div class="tg">Rust · B-tree · WAL · MVCC · gRPC</div>
+            <p class="res">Bugs that hid data now fail loudly, each pinned by a test. <i>Learned:</i> the dangerous bugs never crash; they return a slightly wrong answer.</p>
           </article>
           <article class="prod">
             <div class="pp">~/products/learning-platform</div>
             <h3>Learning platform for a graph database</h3>
             <p>Like Duolingo for a database: YAML lessons with prerequisite checks, pluggable graders, a sandboxed live-query runner, crash-safe sessions, and a CLI/REPL. 7 tracks, 120+ tests.</p>
             <div class="tg">Rust · clap · axum · serde</div>
+            <p class="res">New users learn the database by doing, with instant grading. <i>Learned:</i> crash-safe saves (temp file, fsync, rename) and stack-safe graph checks.</p>
           </article>
           <article class="prod">
             <div class="pp">~/products/simd-math</div>
             <h3>Cross-CPU SIMD math library</h3>
             <p>One API over AVX-512, AVX2, SSE4.1, NEON, SVE2 and WebAssembly. 19 math functions within 2 ULP, compile-time fast/accurate precision, precise and complex numbers, auto-diff, vectorized sort.</p>
             <div class="tg">Rust · intrinsics · const generics · Criterion</div>
+            <p class="res">The same code runs fast on Intel, ARM and in the browser. <i>Learned:</i> measure accuracy in ULP, and trust only benchmarked speed.</p>
           </article>
           <article class="prod">
             <div class="pp">~/products/agent-tool-server</div>
             <h3>Tool server for AI agents (MCP)</h3>
             <p>Made the server follow JSON-RPC 2.0 correctly, exposed every tool, and added optional auth, rate limits and a safety filter for shell commands agents can run.</p>
             <div class="tg">MCP · JSON-RPC 2.0 · security</div>
+            <p class="res">Agents get every tool, with clear errors and safe limits. <i>Learned:</i> every tool an agent can call is an attack surface; guard it.</p>
           </article>
           <article class="prod">
             <div class="pp">~/products/agent-sandbox</div>
             <h3>Sandboxed code execution for agents</h3>
             <p>Isolation with seccomp and AppArmor, cgroup-v2 pause and resume, a priority job queue and per-tenant budgets. Tuned resource limits so heavy workloads pass in most supported languages.</p>
             <div class="tg">Linux · seccomp · AppArmor · cgroups</div>
+            <p class="res">Untrusted agent code runs isolated, pausable and on a budget. <i>Learned:</i> real isolation is layers: syscalls, profiles, cgroups.</p>
           </article>
           <article class="prod">
             <div class="pp">~/products/billing-platform</div>
             <h3>Billing and credits backend</h3>
             <p>Access stops the moment credits run out (Redis event, once per user per day, never fails a request). A safe pricing migration with rollback and safety tests. Benchmarked metering cost.</p>
             <div class="tg">Rust · Axum · Redis · PostgreSQL</div>
+            <p class="res">Access follows credits fast, and billing never breaks a request. <i>Learned:</i> idempotency with SET NX EX, and best-effort side effects.</p>
           </article>
           <article class="prod">
             <div class="pp">~/products/admin-console</div>
             <h3>Admin and monitoring console</h3>
             <p>Turned unused protobuf contracts into running gRPC services next to the HTTP server, with token auth, graceful shutdown and correct status codes. Analytics on PostgreSQL.</p>
             <div class="tg">Rust · tonic · gRPC · PostgreSQL</div>
+            <p class="res">Contracts that only existed on paper became running services. <i>Learned:</i> graceful shutdown and correct status codes are features too.</p>
           </article>
           <article class="prod">
             <div class="pp">~/products/llm-sdk</div>
             <h3>Unified LLM client SDK</h3>
             <p>A deterministic mock LLM provider: response queues, call recording, seeded randomness and multi-turn chats, so tests give the same result every time with no network.</p>
             <div class="tg">Rust · testing · LLM APIs</div>
+            <p class="res">AI tests became repeatable and free to run. <i>Learned:</i> make the non-deterministic part swappable, then test everything else.</p>
           </article>
         </div>
         <p class="more">+ also: <b>a Rust wrapper for an open-source antivirus engine</b> (zero-copy and in-memory scans), <b>shell integrations</b> for a command-fixing CLI and <b>graph layouts</b> (hypergraph, treemap, sunburst).</p>
+      </div>
+    </section>
+
+    <section class="sec" id="summary" aria-labelledby="sum-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>cat summary.md</span></p>
+      <div class="out">
+        <h2 class="h" id="sum-h">In short</h2>
+        <p class="sumline">I build the backend AI agents depend on: <b>memory, retrieval, tools, sandboxes</b> and the <b>database underneath</b>. And I make it correct: every fix ships with a test that fails before and passes after.</p>
+        <ul class="md stagger">
+          <li><b>Quiet bugs are the dangerous ones.</b> An empty index, a value that changes type, a missing column: none of them crash. I hunt them down to the root cause.</li>
+          <li><b>Measure, don't guess.</b> One race condition had two convincing theories before the real one. Only a test that failed every time told the truth.</li>
+          <li><b>Respect the constraints.</b> On-disk formats and dependency rules exist for a reason. I fix problems inside them, not around them.</li>
+          <li><b>Range.</b> Databases, agent memory, AI-agent tooling, SIMD math and backend services: comfortable from CPU instructions up to APIs.</li>
+        </ul>
       </div>
     </section>
 
@@ -517,13 +456,20 @@ ul.tree .c { color: var(--muted); }
         <h2 class="h" id="skills-h">Skills</h2>
         <span class="sect" aria-hidden="true">[skills]</span>
         <dl class="code">
-          <dt>languages</dt><dd><span class="p">[</span><span class="s">Rust, Python, TypeScript, SQL, Java, C</span><span class="p">]</span></dd>
-          <dt>agentic_ai</dt><dd><span class="p">[</span><span class="s">agent memory, MCP / JSON-RPC tool servers, sandboxed execution, RAG evaluation</span><span class="p">]</span></dd>
-          <dt>databases</dt><dd><span class="p">[</span><span class="s">B-trees, write-ahead logs, MVCC, ACID, indexes, PostgreSQL, Redis</span><span class="p">]</span></dd>
-          <dt>performance</dt><dd><span class="p">[</span><span class="s">SIMD (AVX-512, AVX2, NEON, SVE2, WASM), benchmarking (Criterion)</span><span class="p">]</span></dd>
-          <dt>backend</dt><dd><span class="p">[</span><span class="s">Tokio, Axum, gRPC (tonic), Protobuf, REST</span><span class="p">]</span></dd>
-          <dt>testing</dt><dd><span class="p">[</span><span class="s">proptest, regression, concurrent and end-to-end tests, root-cause analysis</span><span class="p">]</span></dd>
-          <dt>tools</dt><dd><span class="p">[</span><span class="s">Git, Docker, Linux, Claude Code, Cursor</span><span class="p">]</span></dd>
+          <dt>languages</dt><dd><span class="p">[</span><span class="s">Rust (advanced), Python, TypeScript, SQL, Bash/Zsh, Java, C</span><span class="p">]</span></dd>
+          <dt>rust</dt><dd><span class="p">[</span><span class="s">Tokio, traits &amp; generics, const generics, feature flags, workspaces, unsafe isolation, FFI (bindgen), serde, rkyv, thiserror</span><span class="p">]</span></dd>
+          <dt>agentic_ai</dt><dd><span class="p">[</span><span class="s">agent memory, multi-agent systems, MCP / JSON-RPC tool servers, sandboxed execution, mock LLM providers</span><span class="p">]</span></dd>
+          <dt>rag</dt><dd><span class="p">[</span><span class="s">RAG pipelines, vector &amp; hybrid search, recall@k, MRR, nDCG, LLM-as-judge evaluation</span><span class="p">]</span></dd>
+          <dt>databases</dt><dd><span class="p">[</span><span class="s">B-trees, WAL / LSN, MVCC, ARIES recovery, ACID, race conditions (TOCTOU), PostgreSQL migrations, Redis (pub/sub, idempotency)</span><span class="p">]</span></dd>
+          <dt>knowledge_graphs</dt><dd><span class="p">[</span><span class="s">RDF, RDF-star, OWL, Turtle, graph query engines</span><span class="p">]</span></dd>
+          <dt>performance</dt><dd><span class="p">[</span><span class="s">SIMD (AVX-512, AVX2, SSE4.1, NEON, SVE2, WASM), sorting networks, branch-free code, Criterion benchmarks</span><span class="p">]</span></dd>
+          <dt>numerics</dt><dd><span class="p">[</span><span class="s">ULP accuracy, double-double arithmetic, special functions, automatic differentiation</span><span class="p">]</span></dd>
+          <dt>apis</dt><dd><span class="p">[</span><span class="s">Axum, gRPC (tonic, prost), REST / OpenAPI, JSON-RPC 2.0, SSE, WebSocket</span><span class="p">]</span></dd>
+          <dt>security</dt><dd><span class="p">[</span><span class="s">seccomp, AppArmor, cgroups, path-traversal checks, secret redaction, DoS limits, command filtering</span><span class="p">]</span></dd>
+          <dt>testing</dt><dd><span class="p">[</span><span class="s">proptest, regression (fail before / pass after), concurrent and end-to-end tests</span><span class="p">]</span></dd>
+          <dt>practices</dt><dd><span class="p">[</span><span class="s">root-cause analysis, ADRs, stacked PRs, code review, runbooks, AI-assisted development (Claude Code)</span><span class="p">]</span></dd>
+          <dt>frontend</dt><dd><span class="p">[</span><span class="s">React, Next.js</span><span class="p">]</span></dd>
+          <dt>tools</dt><dd><span class="p">[</span><span class="s">Git, Docker, Linux, Postman, Cursor</span><span class="p">]</span></dd>
         </dl>
       </div>
     </section>
@@ -674,7 +620,7 @@ ul.tree .c { color: var(--muted); }
   /* Active tab + vim status line */
   var tabs = {};
   $$('.tabs a').forEach(function (a) { tabs[a.getAttribute('href').slice(1)] = a; });
-  var files = { top: 'whoami.md', experience: 'experience.md', highlights: 'highlights/', products: 'products/', work: 'work/', project: 'projects/prok.md', skills: 'skills.toml', education: 'education.json', contact: 'contact.sh', shell: 'try-me' };
+  var files = { top: 'whoami.md', experience: 'experience.md', products: 'products/', summary: 'summary.md', work: 'work/', project: 'projects/prok.md', skills: 'skills.toml', education: 'education.json', contact: 'contact.sh', shell: 'try-me' };
   function setCurrent(id) {
     $$('.tabs a.active').forEach(function (a) { a.classList.remove('active'); });
     var tabId = id === 'project' ? 'work' : id === 'education' ? 'skills' : id;
@@ -724,8 +670,8 @@ ul.tree .c { color: var(--muted); }
       '  whoami       who I am',
       '  about        a short intro',
       '  experience   jump to my experience',
-      '  highlights   bugs and features I\'m proud of',
       '  products     the products I work on',
+      '  summary      everything in one line',
       '  skills       what I work with',
       '  contact      how to reach me',
       '  email        copy my email',
@@ -737,16 +683,16 @@ ul.tree .c { color: var(--muted); }
     whoami: function () { return ['Prasanna S M', 'backend engineer for the agentic AI era · Bengaluru, India']; },
     about: function () { return ['I build the data layer AI agents run on:', 'long-term agent memory, RAG retrieval, vector search,', 'and the database engine underneath.', 'Computer Scientist I at Nuvai AI Solutions.']; },
     experience: function () { go('experience'); return ['Computer Scientist I @ Nuvai AI Solutions (Dec 2025 → present)', '↑ scrolled to experience']; },
+    summary: function () { go('summary'); return ['I build the backend AI agents depend on: memory, retrieval, tools,', 'sandboxes and the database underneath, and I make it correct.']; },
     products: function () { go('products'); return ['knowledge-graph-db  hybrid-db-engine  learning-platform  simd-math', 'agent-tool-server  agent-sandbox  billing-platform  admin-console  llm-sdk', '↑ scrolled to products']; },
-    highlights: function () { go('highlights'); return ['agent memory, agent tools, RAG races, silent bugs, SIMD, billing …', '↑ scrolled to highlights']; },
-    skills: function () { return ['languages    Rust, Python, TypeScript, SQL', 'agentic_ai   agent memory, MCP tool servers, sandboxing, RAG', 'databases    B-trees, WAL, MVCC, PostgreSQL, Redis', 'performance  SIMD (AVX-512, NEON, WASM), benchmarking', 'backend      Tokio, Axum, gRPC, REST']; },
+    skills: function () { go('skills'); return ['languages    Rust, Python, TypeScript, SQL, Bash', 'agentic_ai   agent memory, multi-agent, MCP, sandboxing', 'databases    B-trees, WAL, MVCC, ARIES, PostgreSQL, Redis', 'performance  SIMD (AVX-512, NEON, WASM), Criterion', 'security     seccomp, AppArmor, cgroups, DoS limits', '↓ full list in skills.toml']; },
     contact: function () { go('contact'); return ['email     ' + EMAIL, 'linkedin  in/prasanna2005', 'github    Prasanna37github']; },
     email: function () { copyText(EMAIL, function () { print(['copied ✓ ' + EMAIL], 'hi'); }, function () { print([EMAIL]); }); return null; },
     resume: function () { return open('resume'); },
     github: function () { return open('github'); },
     linkedin: function () { return open('linkedin'); },
     leetcode: function () { return open('leetcode'); },
-    ls: function () { return ['experience.md  highlights/  products/  work/  projects/  skills.toml  education.json  contact.sh  resume.pdf']; },
+    ls: function () { return ['experience.md  products/  work/  projects/  skills.toml  education.json  contact.sh  resume.pdf']; },
     pwd: function () { return ['/home/prasanna/portfolio']; },
     date: function () { return [new Date().toString()]; },
     exit: function () { return ['nice try. this shell stays open. type help.']; },
